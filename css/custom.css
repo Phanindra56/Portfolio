@@ -3,16 +3,7 @@
 
 /* ---------- Tighter vertical rhythm between sections ---------- */
 .ftco-section { padding: 4em 0; }
-/* Hero ends where its photo ends: no empty band before About */
-#home-section { height: auto; min-height: 0; }
-#home-section .js-fullheight { height: 750px !important; }   /* main.js sets window height, which overran the 750px slider */
-@media (min-width: 992px) {
-  /* Desktop nav is absolutely positioned (82px tall): start the photo below it, not under it */
-  #home-section { padding-top: 82px; }
-}
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .owl-carousel.home-slider .slider-item .slider-text .one-third { width: 55%; }  /* template's 85% put the photo under the text */
-}
+#home-section { height: auto; min-height: 100vh; }
 .heading-section h2.mb-4 { margin-bottom: .75rem !important; }
 #about-section > .container > .row.pb-5,
 #resume-section > .container > .row.pb-5,
@@ -129,8 +120,9 @@
 /* Safety net: nothing may widen the page sideways on phones */
 html, body { overflow-x: clip; }
 
-/* Phones: pack contact cards 2-up */
+/* Phones: drop the decorative logo panel next to Skills, and pack contact cards 2-up */
 @media (max-width: 767.98px) {
+  #skills-section .one-third.img { display: none !important; }
   #contact-section .contact-info > div { flex: 0 0 50%; max-width: 50%; }
   #contact-section .box { padding: 1rem .5rem !important; }
   #contact-section .box h3 { margin-bottom: .5rem !important; font-size: 13px; }
@@ -141,8 +133,12 @@ html, body { overflow-x: clip; }
 /* Keep nav links readable over the hero photo */
 #ftco-navbar { background: rgba(8, 8, 30, .82) !important; }
 
-/* Skills: no side image; groups in two columns on wider screens */
-#skills-section { padding-bottom: 3em; }
+/* Skills logo panel: match the chip column instead of full screen height */
 @media (min-width: 768px) {
-  #skills-section .skill-groups { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  #skills-section .one-third.img {
+    height: auto !important;
+    min-height: 380px;
+    background-size: cover;
+    background-position: center;
+  }
 }
