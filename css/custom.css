@@ -1,0 +1,144 @@
+/* Portfolio overrides: spacing, responsive fixes and new components.
+   Loaded last so it wins over style.css and the inline head styles. */
+
+/* ---------- Tighter vertical rhythm between sections ---------- */
+.ftco-section { padding: 4em 0; }
+/* Hero ends where its photo ends: no empty band before About */
+#home-section { height: auto; min-height: 0; }
+#home-section .js-fullheight { height: 750px !important; }   /* main.js sets window height, which overran the 750px slider */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .owl-carousel.home-slider .slider-item .slider-text .one-third { width: 55%; }  /* template's 85% put the photo under the text */
+}
+.heading-section h2.mb-4 { margin-bottom: .75rem !important; }
+#about-section > .container > .row.pb-5,
+#resume-section > .container > .row.pb-5,
+#certification-section .row.pb-5 { padding-bottom: 1.5rem !important; }
+#project-section .row.mb-5.pb-5 { margin-bottom: 1.5rem !important; padding-bottom: 0 !important; }
+#resume-section .row.mt-5 { margin-top: 1.5rem !important; }
+#certification-section { padding-bottom: 3em; }
+
+@media (max-width: 767.98px) {
+  .ftco-section { padding: 2.5em 0; }
+  #certification-section { padding-bottom: 2em; }
+}
+
+/* ---------- Responsive fixes ---------- */
+/* Section sub-headings ("Experience", "Education") sat in a bare .row and overflowed on phones */
+#resume-section .row:has(> h1.big-4) { margin-left: 0; margin-right: 0; }
+#resume-section .row > h1.big-4 {
+  width: auto;
+  margin: 0 auto;
+  transform: none;          /* scaleX(1.2) pushed it past the screen edge */
+  letter-spacing: 2px;
+}
+@media (max-width: 575.98px) {
+  #resume-section .row > h1.big-4 { font-size: 2rem; }
+  .heading-section h1.big { font-size: 64px; }
+}
+
+/* About: keep text off the screen edge on small screens */
+@media (max-width: 767.98px) {
+  #about-section .about-info,
+  #about-section .skill-mf { padding: 0 6px; }
+}
+
+/* ---------- Static stats (replace the animated 0 counters) ---------- */
+.stat-inline { font-size: 30px; font-weight: 700; color: #ffbd39; }
+.stat-value {
+  display: block;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #ffbd39;
+  margin-bottom: 6px;
+}
+
+/* ---------- Skills as grouped chips ---------- */
+.skill-groups { display: grid; gap: 1.1rem; }
+.skill-group h4 {
+  color: #ffbd39;
+  font-size: .85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+.chip {
+  display: inline-block;
+  padding: .3rem .75rem;
+  margin: 0 .35rem .45rem 0;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .04);
+  color: #e6e6ef;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+/* ---------- Case-study cards (Projects) ---------- */
+.case-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .03);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.case-card:hover { transform: translateY(-4px); border-color: rgba(255, 189, 57, .45); }
+.case-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.case-card .case-body { padding: 1.25rem 1.25rem .75rem; }
+.case-card .case-meta {
+  color: #ffbd39;
+  font-size: .75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.case-card h3 { color: #fff; font-size: 1.2rem; margin: .4rem 0 .6rem; }
+.case-card p { color: #b5b5c3; font-size: .92rem; margin-bottom: .9rem; }
+.case-card .chip { font-size: .75rem; padding: .2rem .6rem; }
+
+/* ---------- "More on GitHub" band ---------- */
+.ftco-hireme {
+  background-size: cover;
+  background-position: center right;
+  padding: 5em 0;
+  margin-top: 0 !important;
+}
+.hire-box { max-width: min(480px, 40vw); color: #fff; }
+.hire-box h2 { color: #fff; font-size: 2.2rem; margin-bottom: .75rem; }
+.hire-box h2 span { color: #ffbd39; }
+.hire-box p { color: #c9c9d6; font-size: 1.05rem; margin-bottom: 1.25rem; }
+@media (max-width: 991.98px) {
+  .ftco-hireme { padding: 3em 0; background-position: 75% center; }
+  .hire-box {
+    margin: 0 auto;
+    padding: 1.5rem;
+    text-align: center;
+    border-radius: 10px;
+    background: rgba(10, 10, 30, .78);
+  }
+  .hire-box h2 { font-size: 1.6rem; }
+}
+
+/* Safety net: nothing may widen the page sideways on phones */
+html, body { overflow-x: clip; }
+
+/* Phones: pack contact cards 2-up */
+@media (max-width: 767.98px) {
+  #contact-section .contact-info > div { flex: 0 0 50%; max-width: 50%; }
+  #contact-section .box { padding: 1rem .5rem !important; }
+  #contact-section .box h3 { margin-bottom: .5rem !important; font-size: 13px; }
+  #contact-section .box p { font-size: 13px; word-break: break-word; }
+  #contact-section .icon { width: 56px; height: 56px; }
+}
+
+/* Keep nav links readable over the hero photo */
+#ftco-navbar { background: rgba(8, 8, 30, .82) !important; }
+
+/* Skills: no side image; groups in two columns on wider screens */
+#skills-section { padding-bottom: 3em; }
+@media (min-width: 768px) {
+  #skills-section .skill-groups { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+}
