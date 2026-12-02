@@ -6,6 +6,10 @@
 /* Hero ends where its photo ends: no empty band before About */
 #home-section { height: auto; min-height: 0; }
 #home-section .js-fullheight { height: 750px !important; }   /* main.js sets window height, which overran the 750px slider */
+@media (min-width: 992px) {
+  /* Desktop nav is absolutely positioned (82px tall): start the photo below it, not under it */
+  #home-section { padding-top: 82px; }
+}
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .owl-carousel.home-slider .slider-item .slider-text .one-third { width: 55%; }  /* template's 85% put the photo under the text */
 }
